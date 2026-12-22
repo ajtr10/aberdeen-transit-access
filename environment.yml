@@ -10,4 +10,4 @@ dependencies:
   - matplotlib
   - folium
   - mapclassify
-  - jupyterlabconda env create -f environment.yml
+  - jupyterlab
