@@ -1,0 +1,13 @@
+name: transit-access
+channels:
+  - conda-forge
+dependencies:
+  - python=3.11
+  - geopandas
+  - pyogrio
+  - osmnx
+  - networkx
+  - matplotlib
+  - folium
+  - mapclassify
+  - jupyterlabconda env create -f environment.yml
