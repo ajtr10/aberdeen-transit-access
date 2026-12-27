@@ -38,3 +38,11 @@
 - Typed a command into environment.yml by mistake → install failed.
   Lesson: editor changes files, terminal runs commands.
 - `conda activate` uses the environment name in the file, not the folder name
+
+## Session 2 – 26 Dec 2026: Exploring bus stop data
+
+- NaPTAN CSV has 1,613 records, but only 1,345 are active on-street bus stops (StopType BCT, Status active).
+- 251 stops are inactive (closed). Leaving them in would make some areas look better served than they are.
+- Always explore data first (value_counts) before filtering, so I know what I'm removing.
+- Paths use pathlib and the script's own location, so the code runs on any computer.
+- CRS: WGS84 (EPSG:4326) is in degrees; British National Grid (EPSG:27700) is in metres. Use metres for distances.
