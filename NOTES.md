@@ -46,3 +46,27 @@
 - Always explore data first (value_counts) before filtering, so I know what I'm removing.
 - Paths use pathlib and the script's own location, so the code runs on any computer.
 - CRS: WGS84 (EPSG:4326) is in degrees; British National Grid (EPSG:27700) is in metres. Use metres for distances.
+
+## Session 3 – 29 Dec 2026: Cleaning and projecting bus stops
+
+### What the script does (src/prepare_stops.py)
+1. Reads NaPTAN CSV (1,613 records)
+2. Filters active on-street bus stops (StopType BCT, Status active) → 1,345
+3. Keeps only needed columns (ATCOCode is the unique ID; two stops can share a name, e.g. one each side of the road)
+4. Builds point geometry from Longitude (x) and Latitude (y), labelled EPSG:4326
+5. Converts to British National Grid (EPSG:27700, metres) with to_crs
+6. Saves as GeoPackage (one file, no column-name limit, unlike shapefiles)
+
+### Key ideas
+- Setting the CRS labels the coordinates; to_crs actually converts them
+- x = longitude, y = latitude (common mistake to swap them)
+- GeoDataFrame = table + geometry column
+
+### Bugs I fixed
+- KeyError 'Sreet' → typo in column name. Read tracebacks from the bottom up; find the line in my own file.
+- Filter returned 0 rows, and the script still saved an empty file (silent bug).
+  Tested each condition separately with .sum(): both worked alone.
+  Cause: "Active" vs "active" (text matching is case-sensitive).
+  Fix: corrected value, added assert so the script fails loudly if the result is empty.
+- pandas was loading from outside the environment (AppData\Roaming\Python).
+  Fix: conda env config vars set PYTHONNOUSERSITE=1
