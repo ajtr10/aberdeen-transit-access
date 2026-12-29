@@ -16,3 +16,27 @@ print("Rows in NapTAN:", len(df))
 # 2. Look at what's inside before changing anything
 print(df["StopType"].value_counts())
 print(df["Status"].value_counts())
+
+# 3. Keep only active on-street bus stops
+stops = df[(df["StopType"] == "BCT") & (df["Status"] == "active")]
+print("Active on-street bus stops:", len(stops))
+
+# 4. Keep only the columns we need
+stops = stops[["ATCOCode", "CommonName", "Street", "LocalityName", "Longitude", "Latitude"]]
+
+# 5. Turn longitude/latitude into point geometry
+gdf = gpd.GeoDataFrame(
+    stops,
+    geometry = gpd.points_from_xy(stops.Longitude, stops.Latitude),
+    crs = "EPSG:4326"
+)
+
+# 6. Project to British National Grid (metres)
+gdf = gdf.to_crs("EPSG:27700")
+print("CRS:", gdf.crs)
+print(gdf.head())
+
+# 7. Save as a GeoPackage
+gdf.to_file(OUTPUT, driver="GPKG")
+print("Saved to:", OUTPUT)
+
