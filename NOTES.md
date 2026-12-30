@@ -70,3 +70,13 @@
   Fix: corrected value, added assert so the script fails loudly if the result is empty.
 - pandas was loading from outside the environment (AppData\Roaming\Python).
   Fix: conda env config vars set PYTHONNOUSERSITE=1
+
+  ## Session 4 – 30 Dec 2026: Walking network
+
+- A street network is a graph: nodes = junctions, edges = street segments (each with length in metres).
+- Shortest walking route = edges with the smallest total length (Dijkstra's algorithm).
+- Better than 400 m buffers: buffers ignore rivers, railways and dead-ends.
+- Got the Aberdeen City boundary with ox.geocode_to_gdf and buffered it by 1 km (edge effect: people near the boundary can use stops just outside it).
+- Buffered in metres (EPSG:27700), then converted back to degrees, because OSMnx downloads in lat/lon.
+- network_type="walk" keeps only walkable streets.
+- Result: 40,054 nodes and 103,498 edges. Edges are stored once per direction, so about half are real street segments.
